@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <title>Frontend Mentor | Browser extensions manager UI</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+  <div class="remove-aside">
+    <div class="removed-button">Removed</div>
+    <div class="extensions-container"></div>
+  </div>
+
+
+  <div class="container">
+    <div class="header">
+      <img src="assets/images/logo.svg" alt="">
+      <div class="theme-toggle night">
+        <img src="assets/images/icon-sun.svg" alt="">
+        <img src="assets/images/icon-moon.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="container">
+    <div class="extensions">
+      <h1>Extensions</h1>
+      <ul>
+        <li data-select="all" class="active">All</li>
+        <li data-select="active">Active</li>
+        <li data-select="inactive">Inactive</li>
+      </ul>
+    </div>
+  </div>
+
+
+
+  <div class="container grid">
+
+  </div>
+
+
+
+
+  <script src="extensions.js"></script>
+</body>
+</html>

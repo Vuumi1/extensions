@@ -1,0 +1,362 @@
+:root {
+    --Neutral900: hsl(227, 75%, 14%);
+    --Neutral800: hsl(226, 25%, 17%);
+    --Neutral700: hsl(225, 23%, 24%);
+    --Neutral600: hsl(226, 11%, 37%);
+    --Neutral300: hsl(0, 0%, 78%);
+    --Neutral200: hsl(217, 61%, 90%);
+    --Neutral100: hsl(0, 0%, 93%);
+    --Neutral0: hsl(200, 60%, 99%);
+
+
+
+    --main-theme: var(--Neutral800);
+    --main-text: var(--Neutral0);
+}
+* {
+    box-sizing: border-box;
+    font-family: "Noto Sans", sans-serif;
+}
+
+
+
+body {
+    background: linear-gradient(to bottom, var(--Neutral900), var(--Neutral800)) fixed no-repeat;
+}
+.bk-white {
+    background: linear-gradient(to bottom, var(--Neutral100), var(--Neutral200)) fixed no-repeat;
+}
+
+
+
+
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+
+
+
+
+
+
+
+@media (min-width: 320px) and (max-width: 480px) {
+    .container {
+        max-width: 345px;
+    }
+}
+@media (min-width: 567px) {
+    .container {
+        max-width: 540px;
+    }
+}
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+}
+@media (min-width: 992px) {
+    .container {
+        max-width: 990px;
+    }
+}
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--main-theme);
+    padding: 20px 70px;
+    border-radius: 24px;
+}
+@media (max-width: 567px) {
+    .header {
+        padding: 20px 20px;
+    }
+}
+.header .theme-toggle {
+    border-radius: 12px;
+    display: flex;
+    cursor: pointer;
+}
+.header .theme-toggle img {
+    width: 100%;
+    height: 100%;
+    margin: 15px;
+}
+/*night theme toggle button*/
+.header .theme-toggle.night {
+    background: var(--Neutral600);
+}
+.header .theme-toggle.night img:first-child {
+    display: inline;
+}
+.header .theme-toggle.night img:last-child {
+    display: none;
+}
+
+/*light theme toggle button*/
+.header .theme-toggle.light {
+    background: var(--Neutral300);
+}
+.header .theme-toggle.light img:first-child {
+    display: none;
+}
+.header .theme-toggle.light img:last-child {
+    display: inline;
+}
+
+
+
+.remove-aside {
+    position: fixed;
+    height: 100vh;
+    width: 250px;
+    background-color: var(--main-theme);
+    left: -249px;
+    top: 0;
+    box-shadow: -9px 0px 21px var(--main-text);
+    padding: 15px;
+    transition: 0.3s;
+    z-index: 1000;
+}
+.remove-aside .removed-button {
+     position: absolute;
+    right: -98px;
+    background-color: hsl(3, 86%, 64%);
+    padding: 10px;
+    border-radius: 12px;
+    font-weight: 900;
+    top: 149px;
+    cursor: pointer;
+    color: var(--main-theme);
+}
+.remove-aside .extensions-container {
+    overflow-y: scroll;
+    scrollbar-width: none;
+    max-height: 100%;
+}
+.remove-aside .extension {
+    margin-bottom: 10px;
+}
+.remove-aside .extension .extension-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.remove-aside .extension .extension-header div {
+    margin-top: 10px;
+}
+.remove-aside .extension .extension-header img {
+    align-self: auto;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.extensions {
+    padding-top: 30px;
+    padding-bottom: 30px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.extensions h1 {
+    color: var(--main-text);
+    font-size: 36px;
+}
+.extensions ul {
+    display: flex;
+    list-style: none;
+    color: var(--main-text);
+    align-items: center;
+}
+.extensions ul li {
+    padding: 10px 15px;
+    border-radius: 15px;
+    background-color: var(--main-theme);
+    margin-left: 6px;
+    border: 1px solid grey;
+    cursor: pointer;
+}
+.extensions ul li.active {
+    background-color: hsl(3, 86%, 64%);
+    color: var(--main-theme);
+}
+@media (max-width: 768px) {
+    .extensions {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+    }
+    .extensions ul {
+        padding: 0;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 0.6rem;
+}
+
+.grid .extension, .extension {
+    padding: 20px;
+    background: var(--main-theme);
+    border: var(--Neutral700) 2px solid;
+    border-radius: 20px;
+}
+.grid .extension .extension-header, .extension .extension-header {
+    display: flex;
+    margin-bottom: 40px;
+}
+.grid .extension .extension-header img, .extension .extension-header img {
+    align-self: flex-start;
+}
+.grid .extension .extension-header div, .extension .extension-header div {
+    margin-left: 15px;
+}
+.grid .extension .extension-header div p, .extension .extension-header div p {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+    margin-bottom: 11px;
+    color: var(--main-text);
+}
+.grid .extension .extension-header div span, .extension .extension-header div span {
+    font-size: 14px;
+    color: grey;
+}
+
+.grid .extension .extension-control, .extension .extension-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.grid .extension .extension-control div:first-child, .extension .extension-control div:first-child, .extension .extension-control div:first-child, .extension .extension-control div:first-child {
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 2px solid var(--Neutral700);
+    color: var(--main-text);
+    background-color: var(--main-theme);
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: 0.5s;
+    overflow: hidden;
+    font-weight: bold;
+}
+.grid .extension .extension-control div:first-child:hover, .extension .extension-control div:first-child:hover {
+    color: var(--main-theme);
+}
+.grid .extension .extension-control div:first-child::before, .extension .extension-control div:first-child::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0px;
+    height: 0px;
+    border-radius: 50%;
+    background-color: hsl(3, 86%, 64%);
+    z-index: -1;
+    transition: 0.5s;
+}
+.grid .extension .extension-control div:first-child:hover::before, .extension .extension-control div:first-child:hover::before {
+    width: 100px;
+    height: 100px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.grid .extension .extension-control .toggle-active {
+    width: 50px;
+    height: 24px;
+    background-color: var(--Neutral600);
+    border-radius: 11px;
+    position: relative;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.grid .extension .extension-control .toggle-active::before {
+content: "";
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background-color: white;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 3px;
+    transition: 0.3s;
+}
+
+
+
+.grid .extension.true .extension-control .toggle-active {
+    background-color: hsl(3, 86%, 64%);
+}
+.grid .extension.true .extension-control .toggle-active::before {
+    left: 28px;
+}
